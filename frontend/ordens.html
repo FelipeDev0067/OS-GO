@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ordens de Serviço</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="imagens/favicon_certo.ico">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #e8effe 0%, #f7f9fc 50%, #fffbeb 100%);
+            min-height: 100vh;
+        }
+
+        /* Topbar */
+        .topbar {
+            border-bottom: 2px solid #f5c518;
+            box-shadow: 0 2px 12px rgba(26, 86, 219, 0.07);
+            height: 64px;
+        }
+        .topbar-icon {
+            width: 36px; height: 36px;
+            background: #1a56db;
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .topbar-icon svg { width: 18px; height: 18px; fill: #fff; }
+
+
+        /* Badge */
+        .badge-blue {
+            background: #e8effe;
+            color: #1a56db;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 5px 12px;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .badge-dot {
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: #1a56db;
+            display: inline-block;
+        }
+
+        /* Step bars */
+        .step-bar {
+            height: 3px; flex: 1;
+            border-radius: 99px;
+            background: #e9edf5;
+        }
+        .step-bar.active { background: #f5c518; }
+
+        /* Card */
+        .form-card {
+            border: 1.5px solid #e9edf5 !important;
+            box-shadow: 0 4px 6px rgba(26,86,219,0.04), 0 20px 40px rgba(26,86,219,0.07) !important;
+        }
+
+        /* Inputs */
+        .form-control, .form-select {
+            background: #f7f9fc !important;
+            border: 1.5px solid #e9edf5 !important;
+            border-radius: 10px !important;
+            color: #111827 !important;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 14px;
+        }
+        .form-control::placeholder { color: #b0bdd4 !important; }
+        .form-control:focus, .form-select:focus {
+            background: #fff !important;
+            border-color: #1a56db !important;
+            box-shadow: 0 0 0 3px rgba(26,86,219,0.1) !important;
+        }
+        .input-group-text {
+            background: #f7f9fc !important;
+            border: 1.5px solid #e9edf5 !important;
+            border-right: none !important;
+            color: #9aa8c0;
+            border-radius: 10px 0 0 10px !important;
+        }
+        .input-group .form-control {
+            border-left: none !important;
+            border-radius: 0 10px 10px 0 !important;
+        }
+        .input-group:focus-within .input-group-text {
+            background: #fff !important;
+            border-color: #1a56db !important;
+        }
+
+        /* Botão azul */
+        .btn-blue {
+            background: #1a56db;
+            color: #fff;
+            border: none;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            transition: all 0.18s ease;
+        }
+        .btn-blue:hover {
+            background: #1140a6;
+            color: #fff;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(26,86,219,0.3);
+        }
+
+        /* Botão limpar */
+        .btn-outline-custom {
+            border: 1.5px solid #e9edf5;
+            color: #3d4f6b;
+            font-weight: 600;
+            font-size: 13px;
+            background: transparent;
+            transition: all 0.18s ease;
+        }
+        .btn-outline-custom:hover {
+            background: #f7f9fc;
+            border-color: #9aa8c0;
+            color: #111827;
+        }
+
+        /* Tabela */
+        .table-wrapper {
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1.5px solid #e9edf5;
+        }
+        .table {
+            margin: 0;
+            font-size: 14px;
+        }
+        .table thead th {
+            background: #f0f4ff;
+            color: #3d4f6b;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            border-bottom: 1.5px solid #e9edf5 !important;
+            padding: 13px 16px;
+            white-space: nowrap;
+        }
+        .table tbody tr {
+            transition: background 0.15s;
+        }
+        .table tbody tr:hover {
+            background: #f0f4ff !important;
+        }
+        .table tbody td {
+            padding: 13px 16px;
+            color: #111827;
+            border-bottom: 1px solid #f0f4ff !important;
+            vertical-align: middle;
+        }
+        .table tbody tr:last-child td {
+            border-bottom: none !important;
+        }
+
+        /* Badge status */
+        .status-badge {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+        .status-pendente  { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+        .status-andamento { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+        .status-concluido { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+
+        /* Contadores */
+        .stat-card {
+            border: 1.5px solid #e9edf5;
+            border-radius: 12px;
+            padding: 16px 20px;
+            background: #fff;
+            transition: box-shadow 0.18s;
+        }
+        .stat-card:hover {
+            box-shadow: 0 4px 16px rgba(26,86,219,0.08);
+        }
+        .stat-number {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: #111827;
+        }
+        .stat-label {
+            font-size: 12px;
+            color: #9aa8c0;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .stat-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        /* Empty state */
+        .empty-state {
+            padding: 48px 20px;
+            text-align: center;
+            color: #9aa8c0;
+        }
+        .empty-state svg {
+            opacity: 0.3;
+            margin-bottom: 12px;
+        }
+        .empty-state p { margin: 0; font-size: 14px; }
+
+        /* Footer dot */
+        .footer-dot {
+            width: 4px; height: 4px;
+            border-radius: 50%;
+            background: #f5c518;
+            display: inline-block;
+        }
+
+        /* Botão nova ordem */
+        .btn-new {
+            background: #f5c518;
+            color: #111827;
+            border: none;
+            font-weight: 700;
+            font-size: 13px;
+            transition: all 0.18s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-new:hover {
+            background: #fde047;
+            color: #111827;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 14px rgba(245,197,24,0.35);
+        }
+
+        /* Animações */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .topbar  { animation: fadeUp 0.4s ease both; }
+        .content { animation: fadeUp 0.45s ease 0.1s both; }
+
+        .order-row { cursor: default; }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- Topbar -->
+    <header class="topbar bg-white px-4 d-flex align-items-center justify-content-between">
+        <div class="d-flex align-items-center gap-2">
+            <div class="topbar-icon">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                </svg>
+            </div>
+            <span class="fw-bold" style="font-size:16px; letter-spacing:-0.01em; color:#111827;">
+                Ordens de <span style="color:#1a56db;">Serviço</span>
+            </span>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+            <a href="registrar.html" class="btn btn-new btn-sm rounded-2 px-3 py-2">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+                Nova Ordem
+            </a>
+           
+                </svg>
+                -
+            </button>
+        </div>
+    </header>
+
+    <!-- Main -->
+    <div class="flex-grow-1 py-5 px-3 content">
+        <div class="w-100 mx-auto" style="max-width: 900px;">
+
+            <!-- Cabeçalho -->
+            <div class="mb-2">
+                <span class="badge-blue"><span class="badge-dot"></span> Painel de ordens</span>
+            </div>
+            <div class="d-flex align-items-end justify-content-between mb-4 flex-wrap gap-2">
+                <div>
+                    <h1 class="fw-bold mb-1" style="font-size:30px; letter-spacing:-0.03em; color:#111827;">
+                        Ordens de <span style="color:#1a56db;">Serviço</span>
+                    </h1>
+                    <p class="mb-0" style="font-size:14px; color:#9aa8c0;">Acompanhe e gerencie todas as ordens registradas.</p>
+                </div>
+            </div>
+
+            <!-- Estatísticas -->
+            <div class="row g-3 mb-4">
+                <div class="col-6 col-md-3">
+                    <div class="stat-card">
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                            <span class="stat-dot" style="background:#1a56db;"></span>
+                            <span class="stat-label">Total</span>
+                        </div>
+                        <div class="stat-number" id="statTotal">0</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-card">
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                            <span class="stat-dot" style="background:#f5c518;"></span>
+                            <span class="stat-label">Pendentes</span>
+                        </div>
+                        <div class="stat-number" id="statPendente">0</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-card">
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                            <span class="stat-dot" style="background:#3b82f6;"></span>
+                            <span class="stat-label">Em andamento</span>
+                        </div>
+                        <div class="stat-number" id="statAndamento">0</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-card">
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                            <span class="stat-dot" style="background:#22c55e;"></span>
+                            <span class="stat-label">Concluídas</span>
+                        </div>
+                        <div class="stat-number" id="statConcluido">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card principal -->
+            <div class="form-card card rounded-4 bg-white p-4">
+
+                <!-- Step bars -->
+                <div class="d-flex gap-1 mb-4">
+                    <div class="step-bar active"></div>
+                    <div class="step-bar active"></div>
+                    <div class="step-bar active"></div>
+                    <div class="step-bar active"></div>
+                </div>
+
+                <!-- Filtros -->
+                <div class="row g-2 mb-4">
+                    <div class="col-12 col-md-5">
+                        <label class="form-label text-uppercase fw-semibold mb-1" style="font-size:11px; color:#3d4f6b; letter-spacing:0.06em;">Buscar cliente</label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                                </svg>
+                            </span>
+                            <input type="text" class="form-control py-2" id="filtroNome" placeholder="Nome do cliente...">
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <label class="form-label text-uppercase fw-semibold mb-1" style="font-size:11px; color:#3d4f6b; letter-spacing:0.06em;">Data</label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+                                </svg>
+                            </span>
+                            <input type="date" class="form-control py-2" id="filtroData">
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-2">
+                        <label class="form-label text-uppercase fw-semibold mb-1" style="font-size:11px; color:#3d4f6b; letter-spacing:0.06em;">Status</label>
+                        <select class="form-select py-2" id="filtroStatus">
+                            <option value="">Todos</option>
+                            <option value="pendente">Pendente</option>
+                            <option value="andamento">Em andamento</option>
+                            <option value="concluido">Concluído</option>
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-2 d-flex align-items-end">
+                        <button class="btn btn-outline-custom w-100 py-2 rounded-3" id="btnLimpar">
+                            Limpar
+                        </button>
+                    </div>
+                </div>
+
+                <hr style="border-color:#e9edf5;" class="mb-4">
+
+                <!-- Tabela -->
+                <div class="table-wrapper">
+                    <table class="table table-borderless">
+                        <thead>
+                            <tr>
+                                <th>Nº OS</th>
+                                <th>Cliente</th>
+                                <th>Modelo / Máquina</th>
+                                <th>Data</th>
+                                <th>Status</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelaOrdens">
+                            <!-- Preenchido via JS -->
+                        </tbody>
+                    </table>
+                    <div id="emptyState" class="empty-state d-none">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#9aa8c0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                        </svg>
+                        <p class="fw-semibold" style="color:#3d4f6b;">Nenhuma ordem encontrada</p>
+                        <p style="font-size:13px;">Tente ajustar os filtros ou registre uma nova ordem.</p>
+                    </div>
+                </div>
+
+                <!-- Rodapé da tabela -->
+                <div class="d-flex align-items-center justify-content-between mt-3 flex-wrap gap-2">
+                    <span style="font-size:12px; color:#9aa8c0;" id="countLabel">0 ordens encontradas</span>
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="footer-dot"></span>
+                        <span style="font-size:12px; color:#9aa8c0;">Atualizado agora</span>
+                        <span class="footer-dot"></span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Modal de detalhes -->
+    <div class="modal fade" id="modalDetalhes" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4" style="border: 1.5px solid #e9edf5; box-shadow: 0 20px 40px rgba(26,86,219,0.1);">
+                <div class="modal-header" style="border-bottom: 1px solid #e9edf5; padding: 20px 24px 16px;">
+                    <div>
+                        <span class="badge-blue mb-2 d-inline-flex"><span class="badge-dot"></span> Detalhes da ordem</span>
+                        <h5 class="modal-title fw-bold mb-0" style="color:#111827; font-size:18px;" id="modalTitulo">OS #0001</h5>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body px-4 py-3">
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <span class="d-block text-uppercase fw-semibold mb-1" style="font-size:11px; color:#9aa8c0; letter-spacing:0.06em;">Cliente</span>
+                            <span class="fw-semibold" style="color:#111827; font-size:14px;" id="modalCliente">—</span>
+                        </div>
+                        <div class="col-6">
+                            <span class="d-block text-uppercase fw-semibold mb-1" style="font-size:11px; color:#9aa8c0; letter-spacing:0.06em;">Número</span>
+                            <span class="fw-semibold" style="color:#111827; font-size:14px;" id="modalNumero">—</span>
+                        </div>
+                        <div class="col-6">
+                            <span class="d-block text-uppercase fw-semibold mb-1" style="font-size:11px; color:#9aa8c0; letter-spacing:0.06em;">Modelo / Máquina</span>
+                            <span class="fw-semibold" style="color:#111827; font-size:14px;" id="modalModelo">—</span>
+                        </div>
+                        <div class="col-6">
+                            <span class="d-block text-uppercase fw-semibold mb-1" style="font-size:11px; color:#9aa8c0; letter-spacing:0.06em;">Data</span>
+                            <span class="fw-semibold" style="color:#111827; font-size:14px;" id="modalData">—</span>
+                        </div>
+                        <div class="col-12">
+                            <span class="d-block text-uppercase fw-semibold mb-1" style="font-size:11px; color:#9aa8c0; letter-spacing:0.06em;">Observação</span>
+                            <p class="mb-0" style="color:#3d4f6b; font-size:14px; background:#f7f9fc; border-radius:10px; padding:12px; border:1.5px solid #e9edf5;" id="modalObs">—</p>
+                        </div>
+                        <div class="col-12">
+                            <span class="d-block text-uppercase fw-semibold mb-2" style="font-size:11px; color:#9aa8c0; letter-spacing:0.06em;">Alterar status</span>
+                            <select class="form-select py-2" id="modalStatus">
+                                <option value="pendente">Pendente</option>
+                                <option value="andamento">Em andamento</option>
+                                <option value="concluido">Concluído</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer" style="border-top:1px solid #e9edf5; padding:16px 24px;">
+                    <button type="button" class="btn btn-outline-custom rounded-3 px-4 py-2" data-bs-dismiss="modal">Fechar</button>
+                    <button type="button" class="btn btn-blue rounded-3 px-4 py-2 d-flex align-items-center gap-2" id="btnSalvarStatus">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                        Salvar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+       
+
+        // ── Estado global ──────────────────────────────────────────
+        let todasOrdens = [];
+        let ordemSelecionadaId = null;
+        let modalBS = null;
+
+        // ── Busca ordens do servidor ───────────────────────────────
+        async function carregarOrdens() {
+            try {
+                const res = await fetch(`http://localhost:5500/ordens?email=${encodeURIComponent(emailLogado)}`);
+                const data = await res.json();
+                if (data.sucesso) {
+                    todasOrdens = data.ordens;
+                    atualizarEstatisticas();
+                    renderizarTabela(todasOrdens);
+                }
+            } catch (e) {
+                console.error("Erro ao carregar ordens:", e);
+            }
+        }
+
+        // ── Estatísticas ───────────────────────────────────────────
+        function atualizarEstatisticas() {
+            document.getElementById("statTotal").textContent     = todasOrdens.length;
+            document.getElementById("statPendente").textContent  = todasOrdens.filter(o => (o.status || "pendente") === "pendente").length;
+            document.getElementById("statAndamento").textContent = todasOrdens.filter(o => o.status === "andamento").length;
+            document.getElementById("statConcluido").textContent = todasOrdens.filter(o => o.status === "concluido").length;
+        }
+
+        // ── Renderiza tabela ───────────────────────────────────────
+        function renderizarTabela(ordens) {
+            const tbody       = document.getElementById("tabelaOrdens");
+            const emptyState  = document.getElementById("emptyState");
+            const countLabel  = document.getElementById("countLabel");
+
+            tbody.innerHTML = "";
+            countLabel.textContent = `${ordens.length} ${ordens.length === 1 ? "ordem encontrada" : "ordens encontradas"}`;
+
+            if (ordens.length === 0) {
+                emptyState.classList.remove("d-none");
+                return;
+            }
+            emptyState.classList.add("d-none");
+
+            ordens.forEach((ordem) => {
+                const status = ordem.status || "pendente";
+                const statusMap = {
+                    pendente:  { label: "Pendente",      cls: "status-pendente"  },
+                    andamento: { label: "Em andamento",  cls: "status-andamento" },
+                    concluido: { label: "Concluído",     cls: "status-concluido" },
+                };
+                const s = statusMap[status] || statusMap.pendente;
+
+                const dataFormatada = ordem.data
+                    ? new Date(ordem.data).toLocaleDateString("pt-BR")
+                    : "—";
+
+                const tr = document.createElement("tr");
+                tr.className = "order-row";
+                tr.innerHTML = `
+                    <td class="fw-semibold" style="color:#1a56db;">#${String(ordem.id || ordem._id || "").padStart(4,"0")}</td>
+                    <td class="fw-semibold" style="color:#111827;">${ordem.nome}</td>
+                    <td style="color:#3d4f6b;">${ordem.modelo}</td>
+                    <td style="color:#9aa8c0;">${dataFormatada}</td>
+                    <td><span class="status-badge ${s.cls}">${s.label}</span></td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-custom rounded-2 px-3 py-1" onclick="abrirModal('${ordem.id || ordem._id}')">
+                            Ver
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // ── Filtros ────────────────────────────────────────────────
+        function aplicarFiltros() {
+            const nome   = document.getElementById("filtroNome").value.toLowerCase().trim();
+            const data   = document.getElementById("filtroData").value;
+            const status = document.getElementById("filtroStatus").value;
+
+            const filtradas = todasOrdens.filter(ordem => {
+                const matchNome   = !nome   || ordem.nome.toLowerCase().includes(nome);
+                const matchStatus = !status || (ordem.status || "pendente") === status;
+                const matchData   = !data   || (ordem.data && ordem.data.startsWith(data));
+                return matchNome && matchStatus && matchData;
+            });
+
+            renderizarTabela(filtradas);
+        }
+
+        document.getElementById("filtroNome").addEventListener("input",   aplicarFiltros);
+        document.getElementById("filtroData").addEventListener("change",   aplicarFiltros);
+        document.getElementById("filtroStatus").addEventListener("change", aplicarFiltros);
+
+        document.getElementById("btnLimpar").addEventListener("click", () => {
+            document.getElementById("filtroNome").value   = "";
+            document.getElementById("filtroData").value   = "";
+            document.getElementById("filtroStatus").value = "";
+            renderizarTabela(todasOrdens);
+        });
+
+        // ── Modal de detalhes ──────────────────────────────────────
+        function abrirModal(id) {
+            const ordem = todasOrdens.find(o => String(o.id || o._id) === String(id));
+            if (!ordem) return;
+
+            ordemSelecionadaId = id;
+
+            document.getElementById("modalTitulo").textContent  = `OS #${String(id).padStart(4,"0")}`;
+            document.getElementById("modalCliente").textContent = ordem.nome;
+            document.getElementById("modalNumero").textContent  = ordem.numero;
+            document.getElementById("modalModelo").textContent  = ordem.modelo;
+            document.getElementById("modalObs").textContent     = ordem.observacao || "—";
+            document.getElementById("modalData").textContent    = ordem.data
+                ? new Date(ordem.data).toLocaleDateString("pt-BR") : "—";
+            document.getElementById("modalStatus").value = ordem.status || "pendente";
+
+            if (!modalBS) modalBS = new bootstrap.Modal(document.getElementById("modalDetalhes"));
+            modalBS.show();
+        }
+
+        document.getElementById("btnSalvarStatus").addEventListener("click", async () => {
+            const novoStatus = document.getElementById("modalStatus").value;
+
+            try {
+                const res = await fetch(`http://localhost:5500/ordens/${ordemSelecionadaId}/status`, {
+                    method: "PATCH",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ status: novoStatus })
+                });
+                const data = await res.json();
+                if (data.sucesso) {
+                    const ordem = todasOrdens.find(o => String(o.id || o._id) === String(ordemSelecionadaId));
+                    if (ordem) ordem.status = novoStatus;
+                    atualizarEstatisticas();
+                    aplicarFiltros();
+                    modalBS.hide();
+                }
+            } catch (e) {
+                console.error("Erro ao salvar status:", e);
+            }
+        });
+
+        // ── Inicializa ─────────────────────────────────────────────
+        carregarOrdens();
+    </script>
+</body>
+</html>

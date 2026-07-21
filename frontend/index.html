@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bem-vindo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="imagens/favicon.3d.png">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #e8effe 0%, #f7f9fc 50%, #fffbeb 100%);
+            min-height: 100vh;
+        }
+
+        /* Topbar */
+        .topbar {
+            border-bottom: 2px solid #f5c518;
+            box-shadow: 0 2px 12px rgba(26, 86, 219, 0.07);
+            height: 64px;
+        }
+        .topbar-icon {
+            width: 36px; height: 36px;
+            background: #1a56db;
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .topbar-icon svg { width: 18px; height: 18px; fill: #fff; }
+
+        /* Badge */
+        .badge-blue {
+            background: #e8effe;
+            color: #1a56db;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 5px 12px;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .badge-dot {
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: #1a56db;
+            display: inline-block;
+        }
+
+        /* Step bars */
+        .step-bar {
+            height: 3px; flex: 1;
+            border-radius: 99px;
+            background: #e9edf5;
+        }
+        .step-bar.active { background: #f5c518; }
+
+        /* Card */
+        .form-card {
+            border: 1.5px solid #e9edf5 !important;
+            box-shadow: 0 4px 6px rgba(26,86,219,0.04), 0 20px 40px rgba(26,86,219,0.07) !important;
+        }
+
+        /* Inputs */
+        .form-control {
+            background: #f7f9fc !important;
+            border: 1.5px solid #e9edf5 !important;
+            border-radius: 10px !important;
+            color: #111827 !important;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .form-control::placeholder { color: #b0bdd4 !important; }
+        .form-control:focus {
+            background: #fff !important;
+            border-color: #1a56db !important;
+            box-shadow: 0 0 0 3px rgba(26,86,219,0.1) !important;
+        }
+        .input-group-text {
+            background: #f7f9fc !important;
+            border: 1.5px solid #e9edf5 !important;
+            border-right: none !important;
+            color: #9aa8c0;
+            border-radius: 10px 0 0 10px !important;
+        }
+        .input-group .form-control {
+            border-left: none !important;
+            border-radius: 0 10px 10px 0 !important;
+        }
+        .input-group:focus-within .input-group-text {
+            background: #fff !important;
+            border-color: #1a56db !important;
+        }
+
+        /* Botão principal */
+        .btn-blue {
+            background: #1a56db;
+            color: #fff;
+            border: none;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            transition: all 0.18s ease;
+        }
+        .btn-blue:hover {
+            background: #1140a6;
+            color: #fff;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(26,86,219,0.3);
+        }
+        .btn-blue:active { transform: translateY(0); }
+
+        /* Links */
+        .link-blue {
+            color: #1a56db;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .link-blue:hover { text-decoration: underline; color: #1140a6; }
+
+        /* Erro */
+        .error-message {
+            color: #dc2626;
+            font-size: 12px;
+            margin-top: 4px;
+            display: none;
+        }
+
+        /* Footer dot */
+        .footer-dot {
+            width: 4px; height: 4px;
+            border-radius: 50%;
+            background: #f5c518;
+            display: inline-block;
+        }
+
+        .hidden { display: none !important; }
+
+        /* Animação */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .topbar  { animation: fadeUp 0.4s ease both; }
+        .content { animation: fadeUp 0.45s ease 0.1s both; }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- Topbar -->
+    <header class="topbar bg-white px-4 d-flex align-items-center">
+        <div class="d-flex align-items-center gap-2">
+            <div class="topbar-icon">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                </svg>
+            </div>
+            <span class="fw-bold" style="font-size:16px; letter-spacing:-0.01em; color:#111827;">
+                Ordens de <span style="color:#1a56db;">Serviço</span>
+            </span>
+        </div>
+    </header>
+
+    <!-- Main -->
+    <div class="flex-grow-1 d-flex align-items-center justify-content-center py-5 px-3">
+        <div class="w-100 content" style="max-width: 480px;">
+
+            <div class="mb-2">
+                <span class="badge-blue"><span class="badge-dot"></span> Acesso ao sistema</span>
+            </div>
+            <h1 class="fw-bold mb-1" style="font-size:30px; letter-spacing:-0.03em; color:#111827;">
+                Sistema <span style="color:#1a56db;">OS-Tech</span>
+            </h1>
+            <p class="mb-4" style="font-size:14px; color:#9aa8c0;">
+                Faça login para acessar o painel de serviços.
+            </p>
+
+            <div class="form-card card rounded-4 bg-white p-4 p-md-5">
+
+                <!-- Step bars -->
+               
+                <!-- ===== FORMULÁRIO DE LOGIN ===== -->
+                <div id="loginDiv">
+                    <h2 class="fw-bold mb-1" style="font-size:20px; color:#111827;">Entrar na conta</h2>
+                    <p class="mb-4" style="font-size:13px; color:#9aa8c0;">Informe suas credenciais abaixo.</p>
+
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label class="form-label text-uppercase fw-semibold" style="font-size:12px; color:#3d4f6b; letter-spacing:0.05em;">E-mail</label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+                                    </svg>
+                                </span>
+                                <input type="email" class="form-control py-3" id="email" placeholder="seu@email.com" required>
+                            </div>
+                            <div class="error-message" id="emailError"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label text-uppercase fw-semibold" style="font-size:12px; color:#3d4f6b; letter-spacing:0.05em;">Senha</label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/>
+                                    </svg>
+                                </span>
+                                <input type="password" class="form-control py-3" id="password" placeholder="Mínimo 6 caracteres" required>
+                            </div>
+                            <div class="error-message" id="passwordError"></div>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center mb-4" style="font-size:13px;">
+                            <div class="form-check mb-0">
+                                <input class="form-check-input" type="checkbox" id="remember">
+                                <label class="form-check-label" style="color:#3d4f6b;" for="remember">Lembrar-me</label>
+                            </div>
+                            <a href="#" class="link-blue" style="font-size:13px;">Esqueceu a senha?</a>
+                        </div>
+
+                        <hr class="my-3" style="border-color:#e9edf5;">
+
+                        <button type="submit" class="btn btn-blue w-100 py-3 rounded-3 d-flex align-items-center justify-content-center gap-2">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3"/>
+                            </svg>
+                            Entrar
+                        </button>
+
+                        <p class="text-center mt-3 mb-0" style="font-size:13px; color:#9aa8c0;">
+                            Não tem uma conta? <a href="#" class="link-blue" id="btnCadastro">Registre-se</a>
+                        </p>
+                    </form>
+                </div>
+
+                <!-- ===== FORMULÁRIO DE CADASTRO ===== -->
+                <div id="cadastroDiv" class="hidden">
+                    <h2 class="fw-bold mb-1" style="font-size:20px; color:#111827;">Criar conta</h2>
+                    <p class="mb-4" style="font-size:13px; color:#9aa8c0;">Preencha os dados para se registrar.</p>
+
+                    <form id="cadastroForm">
+                        <div class="mb-3">
+                            <label class="form-label text-uppercase fw-semibold" style="font-size:12px; color:#3d4f6b; letter-spacing:0.05em;">E-mail</label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+                                    </svg>
+                                </span>
+                                <input type="email" class="form-control py-3" id="emailCad" placeholder="seu@email.com" required>
+                            </div>
+                            <div class="error-message" id="emailCadError"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label text-uppercase fw-semibold" style="font-size:12px; color:#3d4f6b; letter-spacing:0.05em;">Senha</label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/>
+                                    </svg>
+                                </span>
+                                <input type="password" class="form-control py-3" id="senhaCad" placeholder="Mínimo 6 caracteres" required>
+                            </div>
+                            <div class="error-message" id="senhaCadError"></div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label text-uppercase fw-semibold" style="font-size:12px; color:#3d4f6b; letter-spacing:0.05em;">Confirmar Senha</label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M9 12l2 2 4-4"/><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/>
+                                    </svg>
+                                </span>
+                                <input type="password" class="form-control py-3" id="senhaConfirm" placeholder="Confirme a senha" required>
+                            </div>
+                            <div class="error-message" id="senhaConfirmError"></div>
+                        </div>
+
+                        <hr class="my-3" style="border-color:#e9edf5;">
+
+                        <button type="submit" class="btn btn-blue w-100 py-3 rounded-3 d-flex align-items-center justify-content-center gap-2">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            Cadastrar
+                        </button>
+
+                        <p class="text-center mt-3 mb-0" style="font-size:13px; color:#9aa8c0;">
+                            Já tem uma conta? <a href="#" class="link-blue" id="btnLogin">Fazer login</a>
+                        </p>
+                    </form>
+                </div>
+
+            </div>
+
+            <!-- Footer -->
+            <div class="d-flex align-items-center justify-content-center gap-2 mt-3" style="font-size:12px; color:#9aa8c0;">
+                <span class="footer-dot"></span>
+                By Felipe Oliveira
+                <span class="footer-dot"></span>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Alternar entre LOGIN e CADASTRO
+        document.getElementById('btnCadastro').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('loginDiv').classList.add('hidden');
+            document.getElementById('cadastroDiv').classList.remove('hidden');
+        });
+
+        document.getElementById('btnLogin').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('cadastroDiv').classList.add('hidden');
+            document.getElementById('loginDiv').classList.remove('hidden');
+        });
+
+        // FORMULÁRIO DE LOGIN
+        document.getElementById('loginForm').addEventListener('submit', async function(event) {
+            event.preventDefault();
+
+            document.getElementById('emailError').style.display = 'none';
+            document.getElementById('passwordError').style.display = 'none';
+
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            let hasError = false;
+
+            if (!email || !email.includes('@')) {
+                document.getElementById('emailError').textContent = 'Por favor, informe um e-mail válido';
+                document.getElementById('emailError').style.display = 'block';
+                hasError = true;
+            }
+
+            if (!password || password.length < 6) {
+                document.getElementById('passwordError').textContent = 'A senha deve ter pelo menos 6 caracteres';
+                document.getElementById('passwordError').style.display = 'block';
+                hasError = true;
+            }
+
+            if (!hasError) {
+                const resposta = await fetch('/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, senha: password })
+                });
+
+                const data = await resposta.json();
+
+                if (data.sucesso) {
+                    localStorage.setItem('usuarioLogado', email);
+                    alert(data.mensagem);
+                    window.location.href = 'registrar.html';
+                } else {
+                    alert('Erro: ' + data.mensagem);
+                }
+            }
+        });
+
+        // FORMULÁRIO DE CADASTRO
+        document.getElementById('cadastroForm').addEventListener('submit', async function(event) {
+            event.preventDefault();
+
+            document.getElementById('emailCadError').style.display = 'none';
+            document.getElementById('senhaCadError').style.display = 'none';
+            document.getElementById('senhaConfirmError').style.display = 'none';
+
+            const email = document.getElementById('emailCad').value;
+            const senha = document.getElementById('senhaCad').value;
+            const senhaConfirm = document.getElementById('senhaConfirm').value;
+            let hasError = false;
+
+            if (!email || !email.includes('@')) {
+                document.getElementById('emailCadError').textContent = 'Por favor, informe um e-mail válido';
+                document.getElementById('emailCadError').style.display = 'block';
+                hasError = true;
+            }
+
+            if (!senha || senha.length < 6) {
+                document.getElementById('senhaCadError').textContent = 'A senha deve ter pelo menos 6 caracteres';
+                document.getElementById('senhaCadError').style.display = 'block';
+                hasError = true;
+            }
+
+            if (senha !== senhaConfirm) {
+                document.getElementById('senhaConfirmError').textContent = 'As senhas não coincidem';
+                document.getElementById('senhaConfirmError').style.display = 'block';
+                hasError = true;
+            }
+
+            if (!hasError) {
+                const resposta = await fetch('/cadastro', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, senha })
+                });
+
+                const data = await resposta.json();
+
+                if (data.sucesso) {
+                    alert(data.mensagem);
+                    document.getElementById('cadastroDiv').classList.add('hidden');
+                    document.getElementById('loginDiv').classList.remove('hidden');
+                    document.getElementById('cadastroForm').reset();
+                } else {
+                    alert('Erro: ' + data.mensagem);
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>

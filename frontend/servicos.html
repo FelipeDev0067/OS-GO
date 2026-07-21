@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serviços Registrados</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="imagens/favicon_certo.ico">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #e8effe 0%, #f7f9fc 50%, #fffbeb 100%);
+            min-height: 100vh;
+        }
+
+        /* Topbar */
+        .topbar {
+            border-bottom: 2px solid #f5c518;
+            box-shadow: 0 2px 12px rgba(26, 86, 219, 0.07);
+            height: 64px;
+        }
+        .topbar-icon {
+            width: 36px; height: 36px;
+            background: #1a56db;
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .topbar-icon svg { width: 18px; height: 18px; fill: #fff; }
+
+        .btn-sair {
+            border: 1.5px solid #e9edf5;
+            color: #3d4f6b;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.18s ease;
+            background: transparent;
+        }
+        .btn-sair:hover {
+            background: #fff0f0;
+            border-color: #fca5a5;
+            color: #dc2626;
+        }
+
+        /* Badge Status */
+        .badge-status {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 5px 12px;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .badge-status.aguardando_aprovacao {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        .badge-status.em_andamento {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+        .badge-status.concluida {
+            background: #dcfce7;
+            color: #15803d;
+        }
+        .badge-status.retirada {
+            background: #ede9fe;
+            color: #6d28d9;
+        }
+        .status-controle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .status-select {
+            border: 1.5px solid #e9edf5;
+            border-radius: 7px;
+            color: #3d4f6b;
+            font-size: 12px;
+            padding: 5px 8px;
+            background: #fff;
+        }
+
+        /* Card de Serviço */
+        .servico-card {
+            border: 1.5px solid #e9edf5;
+            border-radius: 12px;
+            padding: 20px;
+            background: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(26, 86, 219, 0.05);
+            /* flex sizing */
+            flex: 1 1 calc(33% - 20px);
+            min-width: 250px;
+            max-width: 350px;
+            box-sizing: border-box;
+        }
+        .servico-card:hover {
+            box-shadow: 0 8px 24px rgba(26, 86, 219, 0.12);
+            border-color: #1a56db;
+            transform: translateY(-2px);
+        }
+
+        .servico-titulo {
+            font-size: 16px;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 12px;
+        }
+
+        .servico-info {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .info-item {
+            display: flex;
+            gap: 8px;
+            font-size: 13px;
+            color: #3d4f6b;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #1a56db;
+            min-width: 120px;
+        }
+
+        .info-value {
+            color: #111827;
+        }
+
+        .servico-data {
+            font-size: 11px;
+            color: #9aa8c0;
+            border-top: 1px solid #e9edf5;
+            padding-top: 12px;
+            margin-top: 12px;
+        }
+        .servico-id {
+            font-size: 11px;
+            font-weight: 700;
+            color: #3d4f6b;
+            margin-top: 5px;
+        }
+        .btn-whatsapp {
+            width: 100%;
+            margin-top: 14px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .container-servicos {
+            /* now using bootstrap grid classes, no custom flex needed */
+            margin-top: 24px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #9aa8c0;
+        }
+
+        .empty-state svg {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        .stats-bar {
+            display: flex;
+            gap: 20px;
+            margin: 24px 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            background: white;
+            border: 1.5px solid #e9edf5;
+            border-radius: 12px;
+            padding: 16px 20px;
+            flex: 1;
+            min-width: 160px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: 800;
+            color: #1a56db;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #9aa8c0;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            margin-top: 4px;
+        }
+
+        .observacao-box {
+            background: #f7f9fc;
+            border-left: 3px solid #1a56db;
+            padding: 12px;
+            border-radius: 6px;
+            margin: 8px 0;
+            font-size: 12px;
+            color: #3d4f6b;
+            font-style: italic;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #1a56db;
+        }
+
+        .spinner-border-sm {
+            width: 1rem;
+            height: 1rem;
+        }
+
+        .filtro-wrapper {
+            display: flex;
+            gap: 12px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .btn-filtro {
+            border: 1.5px solid #e9edf5;
+            background: white;
+            color: #3d4f6b;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-filtro:hover, .btn-filtro.ativo {
+            background: #1a56db;
+            color: white;
+            border-color: #1a56db;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .topbar  { animation: fadeUp 0.4s ease both; }
+        .content { animation: fadeUp 0.45s ease 0.1s both; }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- Topbar -->
+    <header class="topbar bg-white px-4 d-flex align-items-center justify-content-between">
+        <div class="d-flex align-items-center gap-2">
+            <div class="topbar-icon">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                </svg>
+            </div>
+            <span class="fw-bold" style="font-size:16px; letter-spacing:-0.01em; color:#111827;">
+                <span style="color:#1a56db;">Serviços</span> Registrados
+            </span>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="registrar.html" class="btn btn-sm" style="background:#1a56db; color:white; font-weight:600;">Novo Serviço</a>
+            <button onclick="fazerLogout()" class="btn btn-sair btn-sm">Sair</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="flex-grow-1 py-5 px-3 px-md-5 content">
+        <div class="w-100" style="max-width: 1200px; margin: 0 auto;">
+
+            <div class="mb-4 d-flex align-items-center justify-content-between">
+                <div>
+                    <h1 class="fw-bold mb-2" style="font-size:28px; color:#111827;">Lista de OS</h1>
+                    <p style="color:#9aa8c0; font-size:14px;">Visualize todos os serviços registrados no sistema.</p>
+                </div>
+            </div>
+
+            <!-- Estatísticas -->
+            <div class="container" id="containerEstatisticas">
+                <div class="row g-4">
+                    <div class="stat-number" id="totalServicos">0</div>
+                    <div class="stat-label">Total de Serviços</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="servicosRecentes">0</div>
+                    <div class="stat-label">Este Mês</div>
+                </div>
+            </div>
+
+            <!-- Filtros -->
+            <div class="filtro-wrapper">
+                <span style="font-weight: 600; color: #3d4f6b; font-size: 13px;">Filtrar:</span>
+                <button class="btn-filtro ativo" onclick="filtrar('todos', this)">Todos</button>
+                <button class="btn-filtro" onclick="filtrar('recentes', this)">Recentes</button>
+                <button class="btn-filtro" onclick="filtrar('pesquisa', this)">Buscar</button>
+                <input type="text" id="searchInput" placeholder="Pesquisar por nome ou modelo..." 
+                       style="border: 1.5px solid #e9edf5; border-radius: 8px; padding: 8px 12px; 
+                              font-size: 13px; display: none;" onkeyup="pesquisar()">
+            </div>
+
+            <!-- Container de Serviços -->
+            <div id="loading" class="loading">
+                <div class="spinner-border spinner-border-sm text-primary" role="status">
+                    <span class="visually-hidden">Carregando...</span>
+                </div>
+                <p style="margin-top: 12px;">Carregando serviços...</p>
+            </div>
+
+            <div id="containerServicos" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4" style="display: none;"></div>
+
+            <div id="emptyState" style="display: none;">
+                <div class="empty-state">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/>
+                    </svg>
+                    <p style="font-size: 16px; margin: 0;">Nenhum serviço registrado ainda</p>
+                    <p style="font-size: 13px; margin-top: 4px;">Crie um novo serviço para começar</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        let servicosFiltrados = [];
+        let todosServicos = [];
+        const usuarioLogado = localStorage.getItem('usuarioLogado');
+
+        if (!usuarioLogado) {
+            window.location.href = 'index.html';
+        }
+
+        async function carregarServicos() {
+            try {
+                const response = await fetch('/obter-servicos', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: usuarioLogado })
+                });
+
+                const data = await response.json();
+
+                if (data.sucesso && data.servicos) {
+                    todosServicos = data.servicos.sort((a, b) => new Date(b.data) - new Date(a.data));
+                    servicosFiltrados = [...todosServicos];
+                    renderizarServicos();
+                    atualizarEstatisticas();
+                } else {
+                    document.getElementById('emptyState').style.display = 'block';
+                }
+            } catch (error) {
+                console.error('Erro ao carregar serviços:', error);
+                document.getElementById('emptyState').style.display = 'block';
+            } finally {
+                document.getElementById('loading').style.display = 'none';
+            }
+        }
+
+        function renderizarServicos() {
+            const container = document.getElementById('containerServicos');
+            container.innerHTML = '';
+
+            if (servicosFiltrados.length === 0) {
+                document.getElementById('emptyState').style.display = 'block';
+                container.style.display = 'none';
+                return;
+            }
+
+            document.getElementById('emptyState').style.display = 'none';
+            container.style.display = 'flex'; // bootstrap row
+
+            servicosFiltrados.forEach(servico => {
+                const dataFormatada = new Date(servico.data).toLocaleString('pt-BR');
+                const status = servico.status || 'aguardando_aprovacao';
+                const statusInfo = {
+                    aguardando_aprovacao: 'Aguardando aprovação',
+                    em_andamento: 'Em andamento',
+                    concluida: 'Concluída',
+                    retirada: 'Retirada'
+                };
+                const col = document.createElement('div');
+                col.className = 'col';
+
+                const card = document.createElement('div');
+                card.className = 'card h-100 servico-card';
+                card.innerHTML = `
+                    <div class="status-controle">
+                        <span class="badge-status ${status}">${statusInfo[status]}</span>
+                        <select class="status-select" aria-label="Status da ordem de ${servico.nome}" onchange="alterarStatus('${servico.id}', this.value)">
+                            ${Object.entries(statusInfo).map(([valor, texto]) => `<option value="${valor}" ${valor === status ? 'selected' : ''}>${texto}</option>`).join('')}
+                        </select>
+                    </div>
+                    <div class="servico-titulo">${servico.nome}</div>
+                    <div class="servico-info">
+                        <div class="info-item">
+                            <span class="info-label">📱 Número:</span>
+                            <span class="info-value">${servico.numero}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">💻 Modelo:</span>
+                            <span class="info-value">${servico.modelo}</span>
+                        </div>
+                    </div>
+                    <div class="observacao-box">
+                        <strong>Observação:</strong> ${servico.observacao}
+                    </div>
+                    <div class="servico-data">📅 ${dataFormatada}</div>
+                    <div class="servico-id">OS ID: #${servico.id}</div>
+                    ${['concluida', 'retirada'].includes(status)
+                        ? '<button type="button" class="btn btn-success btn-whatsapp">Enviar atualização pelo WhatsApp</button>'
+                        : ''}
+                `;
+
+                const botaoWhatsApp = card.querySelector('.btn-whatsapp');
+                if (botaoWhatsApp) {
+                    botaoWhatsApp.addEventListener('click', () => enviarWhatsApp(servico));
+                }
+                col.appendChild(card);
+                container.appendChild(col);
+            });
+        }
+
+        function enviarWhatsApp(servico) {
+            let telefone = String(servico.numero || '').replace(/\D/g, '');
+            if (!telefone) {
+                alert('Esta OS não possui um número de telefone válido.');
+                return;
+            }
+
+            // Inclui o DDI do Brasil quando o número foi salvo apenas com DDD + telefone.
+            if (!telefone.startsWith('55')) telefone = `55${telefone}`;
+
+            // MENSAGEM DO WHATSAPP: altere os textos abaixo para personalizar o aviso.
+            // Você pode usar: servico.nome (cliente), servico.id (número da OS) e servico.status.
+            const mensagemStatus = servico.status === 'retirada'
+                ? 'está pronta para retirada!'
+                : 'foi concluída!';
+
+            // Exemplo de outro texto:
+            // const mensagem = `Olá ${servico.nome}! A OS #${servico.id} está disponível.`;
+            const mensagem = `Olá ${servico.nome}, seu serviço ${mensagemStatus}`;
+            const linkWhatsApp = `https://wa.me/${telefone}?text=${encodeURIComponent(mensagem)}`;
+
+            window.open(linkWhatsApp, '_blank', 'noopener');
+        }
+
+        async function alterarStatus(id, status) {
+            try {
+                const resposta = await fetch(`/servicos/${encodeURIComponent(id)}/status`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: usuarioLogado, status })
+                });
+                const resultado = await resposta.json();
+                if (!resultado.sucesso) throw new Error(resultado.mensagem);
+
+                const servico = todosServicos.find(s => s.id === id);
+                if (servico) servico.status = status;
+                renderizarServicos();
+            } catch (erro) {
+                alert(`Não foi possível atualizar o status: ${erro.message}`);
+                carregarServicos();
+            }
+        }
+
+        function atualizarEstatisticas() {
+            const agora = new Date();
+            const primeiroDia = new Date(agora.getFullYear(), agora.getMonth(), 1);
+            
+            const recentes = todosServicos.filter(s => new Date(s.data) >= primeiroDia);
+            
+            document.getElementById('totalServicos').textContent = todosServicos.length;
+            document.getElementById('servicosRecentes').textContent = recentes.length;
+        }
+
+        function filtrar(tipo, botao) {
+            const botoesOriginal = document.querySelectorAll('.btn-filtro');
+            botoesOriginal.forEach(btn => btn.classList.remove('ativo'));
+            botao.classList.add('ativo');
+
+            const searchInput = document.getElementById('searchInput');
+            if (tipo === 'pesquisa') {
+                searchInput.style.display = 'block';
+                searchInput.value = '';
+                servicosFiltrados = [...todosServicos];
+            } else {
+                searchInput.style.display = 'none';
+                
+                if (tipo === 'todos') {
+                    servicosFiltrados = [...todosServicos];
+                } else if (tipo === 'recentes') {
+                    const agora = new Date();
+                    agora.setDate(agora.getDate() - 7);
+                    servicosFiltrados = todosServicos.filter(s => new Date(s.data) >= agora);
+                }
+            }
+            
+            renderizarServicos();
+        }
+
+        function pesquisar() {
+            const termo = document.getElementById('searchInput').value.toLowerCase();
+            servicosFiltrados = todosServicos.filter(s => 
+                s.nome.toLowerCase().includes(termo) || 
+                s.modelo.toLowerCase().includes(termo) ||
+                s.numero.includes(termo)
+            );
+            renderizarServicos();
+        }
+
+        function fazerLogout() {
+            if (confirm('Tem certeza que deseja sair?')) {
+                localStorage.removeItem('usuarioLogado');
+                window.location.href = 'index.html';
+            }
+        }
+
+        // Carregar serviços ao abrir a página
+        carregarServicos();
+    </script>
+
+</body>
+</html>
