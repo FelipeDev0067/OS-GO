@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Registrar Serviço</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --blue: #1a56db;
+            --blue-dark: #1140a6;
+            --blue-soft: #e8effe;
+            --yellow: #f5c518;
+            --yellow-pale: #fffbeb;
+            --white: #ffffff;
+            --gray-100: #f7f9fc;
+            --gray-200: #e9edf5;
+            --gray-400: #9aa8c0;
+            --gray-700: #3d4f6b;
+            --gray-900: #111827;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--gray-100);
+            background-image:
+                linear-gradient(135deg, #e8effe 0%, #f7f9fc 50%, #fffbeb 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Top bar */
+        .topbar {
+            background: var(--white);
+            border-bottom: 2px solid var(--yellow);
+            padding: 0 40px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 12px rgba(26, 86, 219, 0.07);
+            animation: slideDown 0.4s ease both;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .topbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .topbar-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--blue);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .topbar-icon svg {
+            width: 18px;
+            height: 18px;
+            fill: var(--white);
+        }
+
+        .topbar-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--gray-900);
+            letter-spacing: -0.01em;
+        }
+
+        .topbar-title span {
+            color: var(--blue);
+        }
+
+        .btn-sair {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: transparent;
+            border: 1.5px solid var(--gray-200);
+            color: var(--gray-700);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .btn-sair:hover {
+            background: #fff0f0;
+            border-color: #fca5a5;
+            color: #dc2626;
+        }
+
+        /* Main content */
+        .main-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 50px 20px;
+        }
+
+        .form-container {
+            width: 100%;
+            max-width: 520px;
+            animation: fadeUp 0.45s ease 0.1s both;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Badge */
+        .form-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--blue-soft);
+            color: var(--blue);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin-bottom: 14px;
+        }
+
+        .form-badge-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--blue);
+        }
+
+        .form-heading {
+            font-size: 30px;
+            font-weight: 800;
+            color: var(--gray-900);
+            line-height: 1.15;
+            margin-bottom: 6px;
+            letter-spacing: -0.03em;
+        }
+
+        .form-heading span {
+            color: var(--blue);
+        }
+
+        .form-desc {
+            font-size: 14px;
+            color: var(--gray-400);
+            font-weight: 400;
+            margin-bottom: 28px;
+        }
+
+        /* Card */
+        .form-card {
+            background: var(--white);
+            border: 1.5px solid var(--gray-200);
+            border-radius: 18px;
+            padding: 36px 32px;
+            box-shadow:
+                0 4px 6px rgba(26, 86, 219, 0.04),
+                0 20px 40px rgba(26, 86, 219, 0.07);
+        }
+
+        /* Step indicator */
+        .step-row {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 28px;
+        }
+
+        .step-bar {
+            
+            flex: 1;
+            border-radius: 99px;
+            background: var(--gray-200);
+            transition: background 0.3s;
+        }
+
+       
+
+        /* Fields */
+        .field-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .field-group {
+            margin-bottom: 16px;
+        }
+
+        .field-group.full { grid-column: 1 / -1; }
+
+        .field-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--gray-700);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 7px;
+            display: block;
+        }
+
+        .field-wrap {
+            position: relative;
+        }
+
+        .field-icon {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-400);
+            pointer-events: none;
+        }
+
+        .field-icon svg {
+            width: 15px;
+            height: 15px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .field-input {
+            width: 100%;
+            background: var(--gray-100);
+            border: 1.5px solid var(--gray-200);
+            border-radius: 10px;
+            color: var(--gray-900);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 400;
+            padding: 12px 14px 12px 38px;
+            transition: all 0.18s ease;
+            outline: none;
+            resize: none;
+        }
+
+        .field-input::placeholder { color: #b0bdd4; }
+
+        .field-input:focus {
+            background: var(--white);
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(26, 86, 219, 0.1);
+        }
+
+        textarea.field-input {
+            min-height: 96px;
+            padding-top: 12px;
+        }
+
+        /* Divider */
+        .form-divider {
+            border: none;
+            border-top: 1.5px solid var(--gray-200);
+            margin: 24px 0;
+        }
+
+        /* Submit button */
+        .btn-registrar {
+            width: 100%;
+            background: var(--blue);
+            border: none;
+            border-radius: 10px;
+            color: var(--white);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            padding: 14px;
+            cursor: pointer;
+            letter-spacing: 0.02em;
+            transition: all 0.18s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-registrar svg {
+            width: 16px;
+            height: 16px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .btn-registrar:hover {
+            background: var(--blue-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(26, 86, 219, 0.3);
+        }
+
+        .btn-registrar:active {
+            transform: translateY(0);
+        }
+
+        /* Footer note */
+        .form-footer {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 16px;
+            font-size: 12px;
+            color: var(--gray-400);
+        }
+
+        .form-footer-dot {
+            width: 4px;
+            height: 4px;
+            background: var(--yellow);
+            border-radius: 50%;
+        }
+
+        @media (max-width: 576px) {
+            .topbar {
+                height: auto;
+                min-height: 60px;
+                padding: 10px 16px;
+                gap: 12px;
+            }
+
+            .topbar-brand { gap: 9px; }
+
+            .topbar-icon {
+                width: 32px;
+                height: 32px;
+                flex: 0 0 auto;
+            }
+
+            .topbar-title { font-size: 13px; }
+
+            .btn-sair {
+                padding: 8px 10px;
+                font-size: 12px;
+                white-space: nowrap;
+            }
+
+            .main-content {
+                align-items: flex-start;
+                padding: 28px 16px;
+            }
+
+            .form-heading { font-size: 26px; }
+
+            .form-desc {
+                font-size: 13px;
+                line-height: 1.5;
+                margin-bottom: 22px;
+            }
+
+            .form-card {
+                border-radius: 14px;
+                padding: 24px 18px;
+            }
+
+            .step-row { margin-bottom: 22px; }
+            .field-group { margin-bottom: 14px; }
+            .form-divider { margin: 20px 0; }
+        }
+
+        @media (max-width: 360px) {
+            .topbar-title { font-size: 12px; }
+
+            .btn-sair {
+                padding: 8px;
+                font-size: 0;
+            }
+
+            .btn-sair svg {
+                width: 15px;
+                height: 15px;
+            }
+
+            .main-content { padding-inline: 12px; }
+            .form-card { padding: 22px 14px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Top bar -->
+    <header class="topbar">
+        <div class="topbar-brand">
+            <div class="topbar-icon">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                </svg>
+            </div>
+            <span class="topbar-title">Ordens de <span>Serviço</span></span>
+        </div>
+        <button id="btnSair" class="btn-sair">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/>
+            </svg>
+            Lista de OS
+        </button>
+    </header>
+
+    <!-- Main -->
+    <div class="main-content">
+        <div class="form-container">
+
+            <div class="form-badge">
+                <div class="form-badge-dot"></div>
+                Nova ordem
+            </div>
+            <h1 class="form-heading">Registrar <span>Serviço</span></h1>
+            <p class="form-desc">Preencha os campos abaixo para registrar a ordem de serviço.</p>
+
+            <div class="form-card">
+
+                <!-- Step bars decorativos -->
+                <div class="step-row">
+                    <div class="step-bar active"></div>
+                    <div class="step-bar active"></div>
+                    <div class="step-bar active"></div>
+                    <div class="step-bar"></div>
+                </div>
+
+                <form id="formServico">
+                    <div class="field-row">
+                        <div class="field-group full">
+                            <label class="field-label" for="nome">Cliente</label>
+                            <div class="field-wrap">
+                                <span class="field-icon">
+                                    <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                </span>
+                                <input type="text" class="field-input" placeholder="Nome do cliente" id="nome" required>
+                            </div>
+                        </div>
+
+                        <div class="field-group full">
+                            <label class="field-label" for="numero">Número</label>
+                            <div class="field-wrap">
+                                <span class="field-icon">
+                                    <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 012 1.18 2 2 0 014 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+                                </span>
+                                <input type="text" class="field-input" placeholder="Número de contato" id="numero" required>
+                            </div>
+                        </div>
+
+                        <div class="field-group full">
+                            <label class="field-label" for="modelo">Modelo / Máquina</label>
+                            <div class="field-wrap">
+                                <span class="field-icon">
+                                    <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                                </span>
+                                <input type="text" class="field-input" placeholder="Ex: Impressora" id="modelo" required>
+                            </div>
+                        </div>
+
+                        <div class="field-group full">
+                            <label class="field-label" for="observacao">Observação</label>
+                            <div class="field-wrap">
+                                <span class="field-icon" style="top: 14px; transform: none;">
+                                    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                                </span>
+                                <textarea class="field-input" placeholder="Descreva o problema ou serviço solicitado..." id="observacao" required></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="form-divider">
+
+                    <button type="submit" class="btn-registrar">
+                        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                        Registrar Serviço
+                    </button>
+                </form>
+            </div>
+
+            <div class="form-footer">
+                <div class="form-footer-dot"></div>
+                By Felipe Oliveira
+                <div class="form-footer-dot"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("formServico").addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            const nome = document.getElementById("nome").value;
+            const numero = document.getElementById("numero").value;
+            const modelo = document.getElementById("modelo").value;
+            const observacao = document.getElementById("observacao").value;
+
+            const resposta = await fetch("/registrar-servico", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email: emailLogado, nome, numero, modelo, observacao })
+            });
+
+            const resultado = await resposta.json();
+            alert(resultado.mensagem);
+
+            if (resultado.sucesso) {
+                document.getElementById("formServico").reset();
+            }
+        });
+    </script>
+
+    <script>
+        const emailLogado = localStorage.getItem("usuarioLogado");
+        if (!emailLogado) {
+            window.location.href = "index.html";
+        }
+
+        document.getElementById("btnSair").addEventListener("click", function () {
+            window.location.href = "servicos.html";
+        });
+    </script>
+
+</body>
+</html>
